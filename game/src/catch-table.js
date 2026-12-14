@@ -13,10 +13,10 @@ export function biteTable({spot,time,weather,bait,depth,rodId}){
   const rows=[];
   for(const sp of SPECIES){
     if(!sp.spot.includes(spot)) continue;
-    let weight=10/(1+sp.rarity*2.6);
-    if(sp.time.includes(time)) weight*=2.6; else weight*=0.16;
-    if(sp.bait.includes(bait)) weight*=2.4; else weight*=0.35;
-    if(depth>=sp.depth[0]&&depth<=sp.depth[1]) weight*=2.0; else weight*=0.22;
+    let weight=[10,4.5,0.9,0.35,0.1][sp.rarity];
+    if(sp.time.includes(time)) weight*=2.2; else weight*=0.16;
+    if(sp.bait.includes(bait)) weight*=2.0; else weight*=0.35;
+    if(depth>=sp.depth[0]&&depth<=sp.depth[1]) weight*=1.7; else weight*=0.22;
     weight*=1+w.rare*sp.rarity*0.55;              // storms wake the rare ones
     if(rodId==='lantern') weight*=1+sp.rarity*0.22; // the glowing tip draws legends
     if(sp.rarity>=3&&bait!=='lure'&&sp.id==='koiKing') weight*=0.3;
