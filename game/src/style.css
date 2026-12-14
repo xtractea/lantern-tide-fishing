@@ -1,0 +1,19 @@
+/* style.css — the page around the canvas: deep-water backdrop, letterboxed game. */
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; }
+body {
+  background: radial-gradient(1200px 700px at 50% 18%, #1d4258 0%, #0d2233 55%, #071521 100%);
+  color: #dbe9f2;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  display: flex; align-items: center; justify-content: center;
+  min-height: 100vh; padding: 18px;
+}
+#wrap { width: min(1280px, 100%); }
+canvas#game {
+  display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+  border-radius: 16px; border: 1px solid rgba(255,255,255,0.18);
+  box-shadow: 0 24px 70px rgba(0,0,0,0.55), 0 0 0 6px rgba(242,166,90,0.08);
+  background: #123a52; cursor: pointer; touch-action: none;
+}
+#hint { text-align: center; margin: 12px 0 0; font-size: 14px; color: #9db8c9; }
+#hint b { color: #ffd97a; }
